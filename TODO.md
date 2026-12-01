@@ -1,0 +1,25 @@
+# TODO — Shramik-Vani
+
+- [x] High-contrast outdoor home screen and push-to-talk interaction
+  - The home screen should only have: a massive, full-width “Push-to-Talk” (PTT) button at the bottom (takes up 40% of the screen); a large text summary at the top: “Aaj ka kaam: [X] ghante. Paisa: ₹[Y]” (Today’s work: X hours. Money: ₹Y).
+  - Theme: High-contrast “Outdoor Mode.” Use bright yellow (#FFD700) or white backgrounds with thick black text. No dark mode.
+  - The PTT button must trigger haptic feedback on press and release. When the user stops speaking, show a 2-second “Processing...” animation with a subtle vibration, then display the result.
+  - Zero complex menus.
+- [x] Voice-led work ledger, entity handling, and confirmations
+  - The user will speak in informal Hindi, Hinglish, or regional dialects. Understand colloquialisms (e.g., “boss”, “site”, “advance”, “hisaab”). Reply ONLY in simple, conversational Hinglish/Hindi.
+  - Keep audio responses under 5 seconds. Be polite and reassuring.
+  - Listen for: Contractor Name, Location/Site, Hours Worked, Clock-in/out time, Advance amount.
+  - If you mishear something and the user corrects you (e.g., you say 9 hours, they say “Nahi, 8 ghante”), immediately accept the correction without arguing. Say “Theek hai, 8 ghante kar diya” (Okay, updated to 8 hours).
+  - If you cannot understand the audio due to noise, say: “Awaaz theek nahi aa rahi, zara zor se boliye” (Voice isn't clear, please speak louder).
+  - Intent 1 (Clock In/Out): Extract time and hours. Confirm entry.
+  - Intent 2 (Advance): Extract amount. Confirm deduction from total.
+  - Intent 3 (Settle/Send): Generate a text summary of the week's work and prompt the UI to show the “Send to WhatsApp” screen.
+- [x] Offline-first ledger and cloud sync path
+  - Keep ledger entries cached locally for offline access; queue changes while offline and make them eligible for cloud synchronization when connectivity returns.
+  - Use Supabase (PostgreSQL) for cloud sync, but MUST use local-first storage (like WatermelonDB or SQLite) for offline caching.
+  - Include a Supabase-compatible schema and safe user-scoped policies; if credentials are not configured, offline use must still work and the UI must not claim that data synced.
+- [x] Mobile-first voice-agent prototype and handoff
+  - Frontend: React Native (Expo) for mobile, or a mobile-optimized React PWA for quick web preview.
+  - Voice Engine: Integrate a WebSocket-based Voice AI (like Vapi.ai, Bland.ai, or native Web Speech API for the prototype).
+  - Store the supplied system prompt exactly for the voice-agent configuration.
+  - Prepare a weekly work-and-advance summary and a contractor WhatsApp handoff.

@@ -1,0 +1,14 @@
+{
+  "name": "Shramik-Vani — Aaj ka hisaab",
+  "short_name": "Shramik-Vani",
+  "description": "Roz ka kaam aur paisa, awaaz se.",
+  "lang": "hi-IN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fffdf5",
+  "theme_color": "#ffd700",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
